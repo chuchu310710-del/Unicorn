@@ -8,7 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Firebase Realtime Cloud SDK (Tự động cập nhật thời gian thực cho người xem) -->
+    <!-- Firebase Realtime Cloud SDK -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
@@ -100,7 +100,7 @@
             100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
         }
 
-        /* Video đàn sứa bơi ở Lớp 2 */
+        /* Video sứa Lớp 2 */
         .ocean-video-container {
             position: fixed;
             inset: 0;
@@ -373,7 +373,6 @@
             padding-left: 12px;
         }
 
-        /* Nút quản trị (Chỉ hiện khi mở khóa bánh răng 2512) */
         .admin-controls-group {
             display: none;
             gap: 10px;
@@ -397,7 +396,7 @@
         }
         .btn-admin:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--accent); }
 
-        /* Thông báo ở mục Character */
+        /* Khung thông báo Character */
         .char-notice-banner {
             background: rgba(10, 25, 54, 0.85);
             border: 1px solid var(--border-glow);
@@ -684,7 +683,7 @@
         }
         .play-main-btn:hover { transform: scale(1.08); box-shadow: 0 0 24px var(--accent); }
 
-        /* ================== POPUP QUẢN LÝ / CHỌN NHẠC TỪ ALBUM MÁY ================== */
+        /* ================== POPUP DANH SÁCH NHẠC ================== */
         .playlist-modal {
             position: fixed;
             bottom: 110px;
@@ -714,7 +713,6 @@
             font-weight: 700;
         }
 
-        /* Nút chọn bài hát từ album máy */
         .btn-upload-music {
             background: linear-gradient(135deg, #00d2ff, #0077ff);
             color: white;
@@ -790,7 +788,7 @@
             transform: scale(1.15);
         }
 
-        /* ================== GIAO DIỆN CHỌN ẢNH TỪ ALBUM MÁY ================== */
+        /* ================== CHỌN ẢNH TỪ ALBUM MÁY ================== */
         .image-upload-wrapper {
             display: flex;
             gap: 15px;
@@ -839,7 +837,7 @@
             color: var(--text-sub);
         }
 
-        /* ================== MODAL MẬT MÃ BẢO MẬT (2512) ================== */
+        /* ================== MODAL BẢO MẬT: MÃ 2512 (ĐÃ XOÁ NOTE) ================== */
         .password-modal-box {
             background: var(--bg-deep);
             border: 2px solid var(--accent);
@@ -847,7 +845,7 @@
             width: 90%;
             max-width: 380px;
             border-radius: 18px;
-            padding: 26px;
+            padding: 28px;
             text-align: center;
             animation: fadeIn 0.3s ease;
         }
@@ -919,10 +917,7 @@
 </head>
 <body>
 
-    <!-- THẺ AUDIO PHÁT NHẠC (MP3 CHỌN TỪ ALBUM MÁY HOẶC SẴN CÓ) -->
     <audio id="audioPlayer" preload="auto"></audio>
-
-    <!-- INPUT CHỌN NHẠC TỪ ALBUM MÁY (ẨN) -->
     <input type="file" id="songFileInput" accept="audio/*" style="display:none;" onchange="handleDeviceSongUpload(event)">
 
     <!-- HÌNH NỀN VIDEO ĐÀN SỨA Ở LỚP 2 -->
@@ -934,7 +929,7 @@
         <div class="ocean-bg-overlay"></div>
     </div>
 
-    <!-- ================== LỚP 1: CỔNG MỞ ĐẦU (ĐỔI BIỂN THEO 4 MÀU) ================== -->
+    <!-- ================== LỚP 1: CỔNG MỞ ĐẦU ================== -->
     <div id="layer-1">
         <p class="portal-text">Nhấn vào để vào trang</p>
 
@@ -948,7 +943,6 @@
             </svg>
         </div>
 
-        <!-- 4 NÚT MÀU BIỂN: ĐEN, XANH NAVY, SKYBLUE, HOÀNG HÔN -->
         <div class="theme-selector-box">
             <span style="font-size: 0.85rem; color: var(--text-sub);">Đổi biển:</span>
             <div class="theme-btn btn-black" onclick="setTheme('black')" title="Màu đen - Biển đêm"></div>
@@ -958,8 +952,8 @@
         </div>
     </div>
 
-    <!-- ================== NÚT BÁNH RĂNG KÉO THẢ (CẦN MÃ 2512 ĐỂ MỞ SỬA) ================== -->
-    <div class="floating-gear-btn" id="gearEditBtn" title="Kéo để di chuyển, nhấp để sửa (Cần mã 2512)">
+    <!-- ================== NÚT BÁNH RĂNG KÉO THẢ ================== -->
+    <div class="floating-gear-btn" id="gearEditBtn" title="Cài đặt">
         <i class="fa-solid fa-gear"></i>
     </div>
 
@@ -986,16 +980,16 @@
             <!-- LỚP 1: CHARACTER -->
             <section id="layer-character" class="sub-layer active">
 
-                <!-- THANH THÔNG BÁO Ở ĐẦU MỤC CHARACTER -->
-                <div class="char-notice-banner" id="charNoticeBanner">
-                    <p class="notice-content" id="noticeContentText">tớ đã mời thêm my love của tớ up char. Chúc các bạn trải nghiệm vui vẻ!</p>
+                <!-- THANH THÔNG BÁO Ở ĐẦU MỤC CHARACTER (ĐÃ XOÁ TOÀN BỘ CHỮ MẪU) -->
+                <div class="char-notice-banner" id="charNoticeBanner" style="display: none;">
+                    <p class="notice-content" id="noticeContentText"></p>
                     <div class="notice-footer">
                         <div class="notice-tag">
                             <i class="fa-solid fa-sparkles"></i>
-                            <span id="noticeTagText">Tham gia chợ cá chưa nào?</span>
+                            <span id="noticeTagText"></span>
                         </div>
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            <span id="noticeDateText">16/09/2026</span>
+                            <span id="noticeDateText"></span>
                             <button class="btn-edit-notice" onclick="openNoticeModal()"><i class="fa-solid fa-pen"></i> Sửa thông báo</button>
                         </div>
                     </div>
@@ -1031,7 +1025,6 @@
                         <div class="char-bio-title">Thông Tin & Cốt Truyện</div>
                         <p class="char-bio-text" id="detailBio">Nội dung cốt truyện chi tiết...</p>
 
-                        <!-- KHUNG CHỮ NHẤN VÀO LÀ VÀO THẲNG LINK -->
                         <a href="#" target="_blank" class="char-direct-link-box" id="detailDirectLink">
                             <div class="link-box-left">
                                 <i class="fa-solid fa-arrow-up-right-from-square link-box-icon"></i>
@@ -1099,26 +1092,23 @@
         </div>
     </div>
 
-    <!-- ================== POPUP DANH SÁCH NHẠC (CHỌN TỪ ALBUM MÁY) ================== -->
+    <!-- ================== POPUP DANH SÁCH NHẠC ================== -->
     <div class="playlist-modal" id="playlistModal">
         <div class="playlist-header">
             <span><i class="fa-solid fa-music"></i> Danh Sách Phát</span>
-            <!-- Nút chọn nhạc trực tiếp từ album máy -->
             <button class="btn-upload-music" onclick="triggerDeviceSongPicker()">
                 <i class="fa-solid fa-folder-open"></i> Thêm nhạc từ máy
             </button>
         </div>
-
-        <!-- Danh sách bài hát (Bấm biểu tượng thùng rác là xoá ngay) -->
         <div class="song-list-scroll" id="playlistContainer"></div>
     </div>
 
-    <!-- ================== MODAL BẢO MẬT: MÃ 2512 ================== -->
+    <!-- ================== MODAL BẢO MẬT (ĐÃ XOÁ NOTE GHI CHÚ CHỨA MÃ) ================== -->
     <div class="modal-backdrop" id="passwordModal">
         <div class="password-modal-box">
             <i class="fa-solid fa-shield-halved" style="font-size: 2.4rem; color: var(--accent); margin-bottom: 12px;"></i>
             <h3 style="color: var(--accent); font-size: 1.25rem;">Quyền Quản Trị Viên</h3>
-            <p style="font-size: 0.85rem; color: var(--text-sub); margin-top: 6px;">Nhập mật khẩu (2512) để mở quyền sửa trang và xoá nhạc:</p>
+            <!-- Đã xoá cái note ghi chú -->
             <input type="password" id="adminPasswordInput" class="password-input" maxlength="6" placeholder="••••">
             <div style="display:flex; justify-content:center; gap:12px;">
                 <button class="back-door-btn" onclick="closePasswordModal()">Hủy</button>
@@ -1130,12 +1120,12 @@
     <!-- ================== MODAL KẾT NỐI REALTIME CLOUD ================== -->
     <div class="modal-backdrop" id="cloudConfigModal">
         <div class="modal-window">
-            <h3 class="modal-title"><i class="fa-solid fa-satellite-dish"></i> Kết Nối Đồng Bộ Thời Gian Thực (Realtime)</h3>
+            <h3 class="modal-title"><i class="fa-solid fa-satellite-dish"></i> Kết Nối Đồng Bộ Thời Gian Thực</h3>
             <p style="font-size:0.85rem; color:var(--text-sub); line-height:1.5; margin-bottom:15px;">
-                Để người khác ở bất kỳ thiết bị nào cũng nhìn thấy cập nhật mới của bạn mà không thấy bản cũ, bạn chỉ cần dán <b>Link Firebase Database</b> của bạn vào đây (hoàn toàn miễn phí):
+                Dán đường dẫn Firebase Realtime Database URL vào đây để tự động đồng bộ sang tất cả máy của người xem:
             </p>
             <div class="form-group">
-                <label>Đường dẫn Firebase Realtime Database URL:</label>
+                <label>Firebase Database URL:</label>
                 <input type="text" id="firebaseDbUrlInput" class="form-input" placeholder="https://ten-du-an-rtdb.firebaseio.com">
             </div>
             <div class="modal-actions">
@@ -1151,15 +1141,15 @@
             <h3 class="modal-title"><i class="fa-solid fa-bullhorn"></i> Quản Lý Thông Báo (Mục Character)</h3>
             <div class="form-group">
                 <label>Nội dung thông báo:</label>
-                <textarea id="formNoticeContent" class="form-input" rows="3"></textarea>
+                <textarea id="formNoticeContent" class="form-input" rows="3" placeholder="Nhập nội dung thông báo..."></textarea>
             </div>
             <div class="form-group">
                 <label>Tiêu đề phụ / Lời nhắn:</label>
-                <input type="text" id="formNoticeTag" class="form-input">
+                <input type="text" id="formNoticeTag" class="form-input" placeholder="Nhập lời nhắn...">
             </div>
             <div class="form-group">
                 <label>Thời gian / Ngày tháng:</label>
-                <input type="text" id="formNoticeDate" class="form-input">
+                <input type="text" id="formNoticeDate" class="form-input" placeholder="VD: 16/09/2026">
             </div>
             <div class="form-group">
                 <label>Trạng thái hiển thị:</label>
@@ -1187,7 +1177,6 @@
                 <input type="text" id="formTitle" class="form-input">
             </div>
 
-            <!-- CHỌN ẢNH TỪ ALBUM MÁY -->
             <div class="form-group">
                 <label>Hình ảnh (Tải từ Album máy):</label>
                 <div class="image-upload-wrapper">
@@ -1229,14 +1218,15 @@
 
     <!-- ================== SCRIPT VẬN HÀNH ================== -->
     <script>
-        const STORAGE_KEY = 'jelly_data_v7';
+        const STORAGE_KEY = 'jelly_data_v8';
         const FIREBASE_URL_KEY = 'jelly_firebase_url';
 
+        // ĐÃ XOÁ HẾT CHỮ MẪU TRÊN THÔNG BÁO (notice)
         const defaultData = {
             notice: {
-                content: "tớ đã mời thêm my love của tớ up char. Chúc các bạn trải nghiệm vui vẻ!",
-                tag: "Tham gia chợ cá chưa nào?",
-                date: "16/09/2026",
+                content: "",
+                tag: "",
+                date: "",
                 active: true
             },
             playlist: [
@@ -1307,7 +1297,6 @@
             ]
         };
 
-        // Khởi tạo bộ nhớ
         let siteData = null;
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
@@ -1326,7 +1315,7 @@
         let currentSelectedBase64 = '';
         const audio = document.getElementById('audioPlayer');
 
-        // ================== HỆ THỐNG ĐỒNG BỘ THỜI GIAN THỰC (FIREBASE REALTIME CLOUD) ==================
+        // ================== CLOUD REALTIME SYNC ==================
         let cloudDatabase = null;
         let isCloudConnected = false;
 
@@ -1344,7 +1333,6 @@
                 document.getElementById('cloudStatusText').textContent = "Đang kết nối Realtime";
                 document.getElementById('cloudStatusBadge').style.borderColor = "#00d2ff";
 
-                // Lắng nghe thay đổi thời gian thực: Bất cứ ai đang mở trang sẽ lập tức nhận dữ liệu mới!
                 cloudDatabase.ref('deepsea_reef').on('value', snapshot => {
                     const cloudData = snapshot.val();
                     if (cloudData) {
@@ -1368,7 +1356,6 @@
                 console.error("Lỗi bộ nhớ:", err);
             }
 
-            // Đồng bộ lên Đám Mây thời gian thực cho tất cả người xem
             if (isCloudConnected && cloudDatabase) {
                 cloudDatabase.ref('deepsea_reef').set(siteData);
             }
@@ -1394,11 +1381,8 @@
             closeCloudConfigModal();
         }
 
-        // ================== XUẤT FILE WEB MỚI (1-CLICK EXPORT) ==================
-        // Người dùng có thể xuất file html đã nhúng sẵn dữ liệu mới để ai mở cũng thấy cập nhật
         function exportUpdatedWebsite() {
             const currentHtml = document.documentElement.outerHTML;
-            // Nhúng dữ liệu hiện tại làm defaultData trong file xuất ra
             const regex = /const defaultData = \{[\s\S]*?\};\s*\/\/ Khởi tạo bộ nhớ/m;
             const updatedCode = currentHtml.replace(regex, `const defaultData = ${JSON.stringify(siteData, null, 4)};\n        // Khởi tạo bộ nhớ`);
 
@@ -1410,7 +1394,6 @@
             showToast("📁 Đã xuất file web mới nhất!");
         }
 
-        // ================== THÔNG BÁO DẠ QUANG (TOAST) ==================
         function showToast(msg) {
             let toast = document.getElementById('customToast');
             if (!toast) {
@@ -1446,10 +1429,9 @@
             }, 2200);
         }
 
-        // ================== HÀM CHỌN NHẠC TỪ ALBUM / TỆP CỦA MÁY ==================
         function triggerDeviceSongPicker() {
             if (!isEditing) {
-                const pass = prompt("Nhập mật khẩu (2512) để thêm nhạc:");
+                const pass = prompt("Nhập mật khẩu để thêm nhạc:");
                 if (pass !== "2512") {
                     if (pass !== null) alert("❌ Mật khẩu không đúng!");
                     return;
@@ -1465,7 +1447,6 @@
             const file = event.target.files[0];
             if (!file) return;
 
-            // Đọc tên file và loại bỏ đuôi mở rộng
             let cleanName = file.name.replace(/\.[^/.]+$/, "");
             let artist = "Nhạc từ thiết bị";
 
@@ -1475,10 +1456,6 @@
                 cleanName = parts[1].trim();
             }
 
-            // Tạo đường dẫn blob âm thanh trực tiếp phát ngay lập tức
-            const blobUrl = URL.createObjectURL(file);
-
-            // Chuyển sang Base64 để lưu vĩnh viễn
             const reader = new FileReader();
             reader.onload = function(e) {
                 const songDataUrl = e.target.result;
@@ -1500,7 +1477,6 @@
             reader.readAsDataURL(file);
         }
 
-        // ================== HÀM XỬ LÝ ẢNH TỪ ALBUM MÁY & NÉN CANVAS ==================
         function handleDeviceImageSelect(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -1545,7 +1521,7 @@
             }
         }
 
-        // ================== BÁNH RĂNG KÉO THẢ & BẢO MẬT (2512) ==================
+        // ================== BÁNH RĂNG KÉO THẢ ==================
         const gearBtn = document.getElementById('gearEditBtn');
         let isDraggingGear = false;
         let hasMovedGear = false;
@@ -1731,7 +1707,6 @@
             }).catch(e => console.log(e));
         }
 
-        // ================== HÀM XOÁ NHẠC VĨNH VIỄN ==================
         function deleteSong(event, index) {
             if (event) {
                 event.preventDefault();
@@ -1739,7 +1714,7 @@
             }
 
             if (!isEditing) {
-                const pass = prompt("Nhập mật khẩu (2512) để xác nhận xoá bài hát này:");
+                const pass = prompt("Nhập mật khẩu để xác nhận xoá bài hát này:");
                 if (pass !== "2512") {
                     if (pass !== null) alert("❌ Mật khẩu không đúng!");
                     return;
@@ -1778,19 +1753,20 @@
             const notice = siteData.notice || defaultData.notice;
             const banner = document.getElementById('charNoticeBanner');
 
-            if (!notice.active) {
+            // Khi chưa nhập chữ gì thì ẩn thanh thông báo để trang web sạch đẹp
+            if (!notice.active || (!notice.content && !notice.tag && !isEditing)) {
                 banner.style.display = 'none';
                 return;
             }
             banner.style.display = 'block';
-            document.getElementById('noticeContentText').textContent = notice.content;
-            document.getElementById('noticeTagText').textContent = notice.tag || "Thông báo từ rạn sứa";
+            document.getElementById('noticeContentText').textContent = notice.content || (isEditing ? "(Chưa có nội dung thông báo - Bấm 'Sửa thông báo' để viết)" : "");
+            document.getElementById('noticeTagText').textContent = notice.tag || "";
             document.getElementById('noticeDateText').textContent = notice.date || "";
         }
 
         function openNoticeModal() {
             const notice = siteData.notice || defaultData.notice;
-            document.getElementById('formNoticeContent').value = notice.content;
+            document.getElementById('formNoticeContent').value = notice.content || '';
             document.getElementById('formNoticeTag').value = notice.tag || '';
             document.getElementById('formNoticeDate').value = notice.date || '';
             document.getElementById('formNoticeActive').value = notice.active ? "true" : "false";
@@ -1803,9 +1779,9 @@
 
         function saveNoticeData() {
             siteData.notice = {
-                content: document.getElementById('formNoticeContent').value.trim() || 'Chưa có nội dung thông báo.',
-                tag: document.getElementById('formNoticeTag').value.trim() || 'Thông báo',
-                date: document.getElementById('formNoticeDate').value.trim() || 'Hôm nay',
+                content: document.getElementById('formNoticeContent').value.trim(),
+                tag: document.getElementById('formNoticeTag').value.trim(),
+                date: document.getElementById('formNoticeDate').value.trim(),
                 active: document.getElementById('formNoticeActive').value === "true"
             };
             persistData();
@@ -1974,17 +1950,17 @@
 
         function setTheme(t) {
             document.documentElement.setAttribute('data-theme', t);
-            localStorage.setItem('jelly_theme_mode_v7', t);
+            localStorage.setItem('jelly_theme_mode_v8', t);
         }
 
         // ================== KHỞI TẠO ==================
         window.addEventListener('DOMContentLoaded', () => {
-            const t = localStorage.getItem('jelly_theme_mode_v7') || 'navy';
+            const t = localStorage.getItem('jelly_theme_mode_v8') || 'navy';
             document.documentElement.setAttribute('data-theme', t);
             renderAllCards();
             renderNotice();
             loadTrack(0);
-            initCloudSync(); // Kích hoạt kết nối thời gian thực nếu đã cấu hình
+            initCloudSync();
         });
 
         function createBubble() {
